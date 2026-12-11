@@ -1,0 +1,684 @@
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Space Grotesk', sans-serif; /* خط عريض يناسب الستايل */
+}
+
+body {
+    background-color: #f4f4f4;
+    color: #111;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* الألوان المستخدمة */
+:root {
+    --yellow: #fdf0a3;
+    --red: #e63946;
+    --blue: #3a86ff;
+    --purple: #8338ec;
+    --green: #90e0ef;
+    --pink: #ffb5a7;
+    --black: #000;
+    --white: #fff;
+    --border: 3px solid #000;
+    --shadow: 6px 6px 0px #000; /* ظل صلب بدون بلور - Neubrutalism */
+}
+
+/* كلاسات مساعدة */
+.text-red { color: var(--red); }
+.text-blue { color: var(--blue); }
+.text-purple { color: var(--purple); }
+.text-black { color: var(--black); }
+.text-white { color: var(--white); }
+.text-center { text-align: center; }
+
+.bg-yellow { background-color: var(--yellow); }
+.bg-green { background-color: var(--green); }
+.bg-pink { background-color: var(--pink); }
+.bg-blue-light { background-color: #d0e8f2; }
+.bg-purple-light { background-color: #e8d1ff; }
+.bg-red { background-color: var(--red); color: white; }
+.bg-blue { background-color: var(--blue); color: white; }
+.bg-purple { background-color: var(--purple); color: white; }
+
+/* الهيدر */
+.header {
+    background-color: var(--white);
+    border-bottom: var(--border);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    border: var(--border);
+    padding: 5px 15px;
+    box-shadow: 4px 4px 0px #000;
+    background: white;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.menu-btn {
+    font-size: 1.5rem;
+    background: white;
+    border: var(--border);
+    padding: 5px 15px;
+    box-shadow: 4px 4px 0px #000;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* قسم الهيرو */
+.hero {
+    background-color: var(--yellow);
+    padding: 60px 0;
+    border-bottom: var(--border);
+    text-align: center;
+    position: relative;
+}
+
+.trending-badge {
+    background: var(--black);
+    color: white;
+    padding: 5px 15px;
+    font-weight: bold;
+    border: var(--border);
+    display: inline-block;
+    margin-bottom: 20px;
+    box-shadow: 3px 3px 0px #000;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.1;
+    text-transform: uppercase;
+    text-shadow: 4px 4px 0px rgba(0,0,0,0.2); /* تأثير الظل على النص */
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 30px;
+}
+
+.hero-text-box {
+    background: white;
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+.btn {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-decoration: none;
+    border: var(--border);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: all 0.1s ease;
+    display: inline-block;
+}
+
+.btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 2px 2px 0px #000;
+}
+
+.btn-black {
+    background: var(--black);
+    color: white;
+}
+
+.btn-white {
+    background: white;
+    color: black;
+}
+
+.featured-image-wrapper {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    border: var(--border);
+    box-shadow: var(--shadow);
+    background: white;
+    padding: 10px;
+}
+
+.featured-img {
+    width: 100%;
+    display: block;
+    border: var(--border);
+}
+
+.featured-badge {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    background: var(--red);
+    color: white;
+    padding: 5px 15px;
+    font-weight: bold;
+    border: var(--border);
+    transform: rotate(5deg);
+    box-shadow: 3px 3px 0px #000;
+    z-index: 10;
+}
+
+/* قسم المقالات */
+.latest-articles {
+    padding: 80px 0;
+    background: #f4f4f4;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.card {
+    background: white;
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.float-badge {
+    position: absolute;
+    top: -15px;
+    right: 15px;
+    padding: 3px 12px;
+    font-weight: bold;
+    border: var(--border);
+    box-shadow: 2px 2px 0px #000;
+    z-index: 10;
+}
+
+.badge-red { background: var(--red); color: white; transform: rotate(5deg); }
+.badge-blue { background: var(--blue); color: white; transform: rotate(-3deg); }
+.badge-purple { background: var(--purple); color: white; transform: rotate(4deg); }
+
+.card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border: var(--border);
+    margin-bottom: 20px;
+}
+
+.category-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border: var(--border);
+    margin-bottom: 15px;
+    align-self: flex-start;
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    font-weight: 900;
+}
+
+.card p {
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.meta-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #555;
+}
+
+.likes {
+    color: var(--red);
+}
+
+.load-more {
+    display: block;
+    margin: 0 auto;
+}
+
+/* Trending & Categories */
+.trending-categories {
+    padding: 0 0 80px 0;
+    background: #f4f4f4;
+}
+
+.layout-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.box {
+    background: white;
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: 30px;
+}
+
+.box-title {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 25px;
+}
+
+.trending-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    border-bottom: 2px dashed #ccc;
+    padding-bottom: 15px;
+}
+
+.trending-item:last-child {
+    border-bottom: none;
+}
+
+.number {
+    font-size: 2.5rem;
+    font-weight: 900;
+}
+
+.trending-item h4 {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.trending-item p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.cat-link {
+    display: block;
+    padding: 15px;
+    border: var(--border);
+    margin-bottom: 15px;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 3px 3px 0px #000;
+    transition: 0.1s;
+}
+
+.cat-link:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #000;
+}
+
+/* المؤلفون */
+.authors-section {
+    background-color: var(--yellow);
+    padding: 80px 0;
+    border-top: var(--border);
+    border-bottom: var(--border);
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-top: -30px;
+    margin-bottom: 50px;
+}
+
+.authors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.author-card {
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: 30px 20px;
+    text-align: center;
+    position: relative;
+}
+
+.author-img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border: var(--border);
+    margin-bottom: 20px;
+    background: #333;
+}
+
+.author-card h3 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 5px;
+}
+
+.author-card h4 {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.author-card p {
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: black;
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    border: 2px solid black;
+}
+
+/* قسم الانضمام */
+.join-section {
+    padding: 80px 0;
+    background: #f4f4f4;
+}
+
+.join-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.join-content h3 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.join-text-box {
+    background: white;
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: 30px;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.benefits-list {
+    list-style: none;
+    margin-bottom: 40px;
+}
+
+.benefits-list li {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.benefits-list .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 35px;
+    height: 35px;
+    border: var(--border);
+    font-size: 1.2rem;
+    box-shadow: 2px 2px 0px #000;
+}
+
+.btn-large {
+    width: 100%;
+    font-size: 1.3rem;
+    padding: 20px;
+    margin-bottom: 60px;
+}
+
+.testimonials {
+    background: white;
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: 40px 30px;
+}
+
+.testimonials h3 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 30px;
+}
+
+.testimonial-card {
+    border: var(--border);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 4px 4px 0px #000;
+}
+
+.testimonial-card p {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-info img {
+    width: 50px;
+    height: 50px;
+    border: 2px solid black;
+}
+
+.user-info strong {
+    display: block;
+    font-size: 1.1rem;
+}
+
+.user-info span {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* الفوتر */
+.footer {
+    background: var(--black);
+    color: white;
+    padding: 80px 0 30px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 2fr;
+    gap: 50px;
+    margin-bottom: 50px;
+}
+
+.footer-col .logo {
+    border: 2px solid white;
+    box-shadow: 3px 3px 0px var(--yellow);
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.footer-col p {
+    color: #ccc;
+    font-size: 1.1rem;
+}
+
+.footer-col h4 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    font-weight: 900;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.footer-col ul li a:hover {
+    color: var(--yellow);
+}
+
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.newsletter-form input {
+    padding: 15px;
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    font-family: inherit;
+}
+
+.newsletter-form input::placeholder {
+    color: #aaa;
+}
+
+.newsletter-form button {
+    padding: 15px;
+    background: var(--yellow);
+    color: black;
+    border: 2px solid black;
+    font-size: 1.1rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px white;
+}
+
+.newsletter-form button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px white;
+}
+
+.footer-bottom {
+    border-top: 2px solid #333;
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-bottom p {
+    font-weight: bold;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* التجاوب مع الشاشات الصغيرة (Mobile) */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .layout-sidebar, .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .footer-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
